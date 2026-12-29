@@ -14,10 +14,15 @@ import (
 	"syscall"
 	"time"
 
+	"trello-rustico/internal/attachment"
 	"trello-rustico/internal/auth"
+	"trello-rustico/internal/board"
+	"trello-rustico/internal/card"
 	"trello-rustico/internal/config"
 	"trello-rustico/internal/httpapi"
+	"trello-rustico/internal/relation"
 	"trello-rustico/internal/store"
+	"trello-rustico/internal/tasktree"
 	"trello-rustico/web"
 )
 
@@ -73,21 +78,31 @@ func main() {
 		}
 	}
 
+	clock := func() time.Time { return time.Now().UTC() }
 	authService := auth.NewService(jsonStore, hasher, auth.Config{
 		IdleWarning: cfg.IdleWarning(),
 		IdleGrace:   cfg.IdleGrace(),
-		Clock:       func() time.Time { return time.Now().UTC() },
+		Clock:       clock,
 	})
-	rateLimiter := auth.NewLoginRateLimiter(cfg.LoginRateLimit, func() time.Time { return time.Now().UTC() })
+	rateLimiter := auth.NewLoginRateLimiter(cfg.LoginRateLimit, clock)
+
+	kanban := &httpapi.KanbanRegistrar{
+		Boards:      board.NewService(jsonStore, fileStore, clock),
+		Cards:       card.NewService(jsonStore, fileStore, clock),
+		Attachments: attachment.NewService(jsonStore, fileStore, cfg.MaxUploadBytes, clock),
+		Tasks:       tasktree.NewService(jsonStore, clock),
+		Relations:   relation.NewService(jsonStore, clock),
+	}
 
 	apiServer := httpapi.NewServer(httpapi.Options{
 		AuthService:    authService,
 		RateLimiter:    rateLimiter,
 		Logger:         logger,
-		Clock:          func() time.Time { return time.Now().UTC() },
+		Clock:          clock,
 		StaticFS:       web.FS,
 		CookieSecure:   cfg.CookieSecure,
 		MaxUploadBytes: cfg.MaxUploadBytes,
+		Registrars:     []httpapi.RouteRegistrar{kanban},
 	})
 
 	ln, err := net.Listen("tcp", cfg.Addr)

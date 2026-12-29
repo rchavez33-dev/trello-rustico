@@ -4,11 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trello Rústico</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
 </head>
 <body>
-  <main id="app">
-    <h1>Trello Rústico</h1>
-    <p>Cargando aplicación...</p>
-  </main>
+  <div id="app" class="app-shell">
+    <div id="header-root"></div>
+    <div id="filter-root"></div>
+    <main id="main-root" class="app-main" aria-live="polite">
+      <div class="loading-state">Cargando Trello Rústico…</div>
+    </main>
+    <div id="modal-root"></div>
+    <div id="dialog-root"></div>
+    <div id="session-dialog-root"></div>
+    <div id="toast-root" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+  </div>
+  <script type="module" src="/js/app/main.js"></script>
 </body>
 </html>

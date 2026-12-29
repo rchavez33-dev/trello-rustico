@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light;
+
+  /* Sober canvas & surface tokens */
+  --bg-canvas: #F7F8FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F0F3F7;
+  --bg-hover: #EAF0F6;
+
+  /* Crisp 1px border-line tokens */
+  --border-hairline: #D5DCE6;
+  --border-strong: #B6C2D2;
+  --border-accent: #243F63;
+
+  /* Typography colors (WCAG AA+) */
+  --text-primary: #142030;
+  --text-secondary: #48586E;
+  --text-muted: #68788E;
+  --text-on-accent: #FFFFFF;
+
+  /* Muted royal / navy blue accent scale */
+  --accent-900: #162A45;
+  --accent-700: #243F63;
+  --accent-600: #2F507A;
+  --accent-500: #476891;
+  --accent-soft: #EBF0F6;
+
+  /* Semantic feedback colors (sober) */
+  --status-success: #2B5B46;
+  --status-success-bg: #EEF6F2;
+  --status-info: #243F63;
+  --status-info-bg: #EBF0F6;
+  --status-warning: #7A5416;
+  --status-warning-bg: #FBF5EA;
+  --status-error: #7F2633;
+  --status-error-bg: #FBF0F2;
+
+  /* Sober per-card color accents */
+  --card-none: transparent;
+  --card-none-bg: #FFFFFF;
+  --card-navy: #1E3A5F;
+  --card-navy-bg: #F4F7FB;
+  --card-steel: #46698C;
+  --card-steel-bg: #F4F8FB;
+  --card-slate: #5B6777;
+  --card-slate-bg: #F6F7F9;
+  --card-sage: #3D6B59;
+  --card-sage-bg: #F3F8F6;
+  --card-amber: #8C6422;
+  --card-amber-bg: #FBF8F1;
+  --card-burgundy: #7A303D;
+  --card-burgundy-bg: #FAF3F4;
+  --card-plum: #593E67;
+  --card-plum-bg: #F7F4F9;
+
+  /* Spacing & geometry */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --header-height: 54px;
+  --column-width: 312px;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}

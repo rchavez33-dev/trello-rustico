@@ -85,17 +85,17 @@ Every Survey feature is assigned an Implementation Track milestone (none unassig
 ### Implementation Track
 | # | Name | Scope | Dependencies | Status | Sub-Orchestrator Conv ID |
 |---|------|-------|--------------|--------|--------------------------|
-| M1 | Backend Core, Atomic Store & Auth/Session | `go.mod`, `internal/config`, `internal/domain`, `internal/store`, `internal/auth`, base `internal/httpapi` (router, middleware, error envelope, `/api/health`, `/api/auth/*`, static/embed), `cmd/server`, minimal `web/embed.go` & `web/index.html` | none | IN_PROGRESS | 337f11d24b075028b713d343789172aa |
+| M1 | Backend Core, Atomic Store & Auth/Session | `go.mod`, `internal/config`, `internal/domain`, `internal/store`, `internal/auth`, base `internal/httpapi` (router, middleware, error envelope, `/api/health`, `/api/auth/*`, static/embed), `cmd/server`, minimal `web/embed.go` & `web/index.html` | none | IN_PROGRESS (gen2 re-verification) | 75201989fdaf24e46058ff12c6f90772 |
 | M2 | Core Kanban API (Boards, Columns, Cards & Links) | `internal/board`, `internal/card`, and `/api/boards*`, `/api/columns*`, `/api/cards*`, `/api/cards/{id}/links*` handlers in `internal/httpapi` + tests | M1 | PLANNED | — |
 | M3 | Rich Card APIs (Attachments, Task Trees, Relations & Filters) | `internal/attachment`, `internal/tasktree`, `internal/relation`, `internal/filter`, and their handlers/routes in `internal/httpapi` + full backend integration tests | M2 | PLANNED | — |
-| M4 | Frontend Core, Border-Line Design System, Header, Auth, Feedback & 5+1m Guard | `web/package.json`, `web/index.html`, `web/embed.go`, `web/css/*`, `web/js/core/{errors,httpClient,authService,sessionGuard,store,toastManager,dialogManager}.js`, `web/js/app/{activityAdapter,main}.js` (auth/shell), `web/js/ui/{dom,Header,AuthView,ToastContainer,ConfirmDialog,SessionCountdownDialog}.js`, `web/tests/*` + `architecture.test.js` | M1 | PLANNED | — |
+| M4 | Frontend Core, Border-Line Design System, Header, Auth, Feedback & 5+1m Guard | `web/package.json`, `web/index.html`, `web/embed.go`, `web/css/*`, `web/js/core/{errors,httpClient,authService,sessionGuard,store,toastManager,dialogManager}.js`, `web/js/app/{activityAdapter,main}.js` (auth/shell), `web/js/ui/{dom,Header,AuthView,ToastContainer,ConfirmDialog,SessionCountdownDialog}.js`, `web/tests/*` + `architecture.test.js` | M1 | IN_PROGRESS | de1a65f83ee1d3d0e73ce75eb1889bed |
 | M5 | Frontend Kanban Board & Rich Card Modules + Render-Only UI | `web/js/core/{boardStore,boardService,markdown,emoji,taskTree,cardColors,relations,filters,imageValidator}.js`, `web/js/app/{actions,viewModels,main}.js` (complete wiring), `web/js/ui/{FilterBar,BoardView,Column,CardItem,CardDetailModal,MarkdownEditor,ColorPicker,EmojiPicker,ImageGallery,TaskTreeView,RelationsView,LinksView}.js`, `web/tests/*` | M3, M4 | PLANNED | — |
 | M6 | Final Milestone: E2E Pass (Tiers 1–4) & Tier-5 Adversarial Hardening | Phase 1: poll `TEST_READY.md`, pass 100% E2E Tiers 1→2→3→4 (fixing any bugs). Phase 2: white-box Tier-5 Challenger-initiated adversarial hardening loop until 0 gaps | M5, E2E Track (`TEST_READY.md`) | PLANNED | — |
 
 ### E2E Testing Track (Parallel, Opaque-Box)
 | Track | Name | Scope | Dependencies | Status | Sub-Orchestrator Conv ID |
 |-------|------|-------|--------------|--------|--------------------------|
-| E2E | Opaque-Box E2E Test Suite (Tiers 1–4) | `TEST_INFRA.md`, `e2e/` (runner + Layer 1 HTTP API & Layer 2 Playwright headless Chromium tests across Tiers 1–4 covering all `F-01`–`F-38`), publishes `TEST_READY.md` | none | IN_PROGRESS | 4ee557b9966edae6b10ba1d60a2ab480 |
+| E2E | Opaque-Box E2E Test Suite (Tiers 1–4) | `TEST_INFRA.md`, `e2e/` (runner + Layer 1 HTTP API & Layer 2 Playwright headless Chromium tests across Tiers 1–4 covering all `F-01`–`F-38`), publishes `TEST_READY.md` | none | IN_PROGRESS (gen2) | 569c903c9b30075f22e79683158c5c6e |
 
 ---
 
